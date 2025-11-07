@@ -1,22 +1,29 @@
 name: perch
 channels:
-  - apple
   - conda-forge
-  - defaults
 
 dependencies:
+  # Core Python
   - python=3.10
   - pip
-  - jupyterlab
+
+  # Core scientific & data libraries (ARM-native)
+  - numpy=1.26.4
+  - pandas=2.1.4
+  - scipy
+  - librosa
+  - tqdm
+  - requests
+  - matplotlib
+  - ffmpeg
   - ipykernel
-  - tensorflow-deps  # Apple TensorFlow dependencies
-  - kaggle
+
+  # Jupyter tools
+  - jupyterlab
+
+  # Install these via pip to ensure Apple Silicon compatibility
   - pip:
       - tensorflow-macos==2.14.0
       - tensorflow-metal==1.1.0
-      - tensorflow-hub
-      - tensorflow-io
-      - librosa
-      - matplotlib
-      - pandas
-      - tqdm
+      - kaggle
+      - kagglehub
